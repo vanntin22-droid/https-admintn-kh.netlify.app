@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AdminTN" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>www.adminTN.com.kh - មើលរឿងអនឡាញគុណភាពច្បាស់ HD</title>
+  <meta name="description"
+    content="www.adminTN.com.kh - គេហទំព័រមើលរឿងខ្មែរ រឿងបរទេស រឿងសកម្មភាព គំនូរជីវចល គុណភាពច្បាស់ HD និង 4K ឥតគិតថ្លៃ។" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/png" href="logo-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" id="brandHome">
+        <img src="logo-192.png" alt="AdminTN Logo" class="brand-logo" width="48" height="48" decoding="async" />
+        <div class="brand-text">
+          <span class="brand-name">AdminTN</span>
+          <span class="brand-domain">www.adminTN.com.kh</span>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="text" id="searchInput" placeholder="ស្វែងរកឈ្មោះរឿង (ខ្មែរ ឬ English)..." autocomplete="off" />
+        <button type="button" id="clearSearchBtn" class="clear-search hidden" aria-label="សម្អាត">✕</button>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-vip" id="openVipBtn" title="កញ្ចប់ VIP">
+          <span>👑</span>
+          <span id="vipBtnText">ទិញ VIP</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="openAdminBtn" title="Admin បង្កើតកូដ VIP">
+          <span>🔐</span>
+          <span class="hide-sm">Admin</span>
+        </button>
+        <button type="button" class="btn btn-ghost hidden" id="installAppBtn" title="ដំឡើងជា App លើទូរស័ព្ទ">
+          <span>📲</span>
+          <span class="hide-sm">ដំឡើង App</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="favoritesFilterBtn" title="រឿងពេញចិត្ត">
+          <span>❤</span>
+          <span class="hide-sm">ពេញចិត្ត</span>
+          <span class="badge-count" id="favCount">0</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="openAddMovieBtn">
+          <span>＋</span>
+          <span>ដាក់រឿងថ្មី</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Featured Banner -->
+  <section class="hero" id="heroSection">
+    <div class="hero-backdrop" id="heroBackdrop"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badges">
+        <span class="pill pill-accent">★ រឿងពិសេសប្រចាំថ្ងៃ</span>
+        <span class="pill" id="heroQuality">4K UHD</span>
+        <span class="pill" id="heroYear">2025</span>
+      </div>
+      <h1 class="hero-title" id="heroTitle">ដែនដីអ្នកចម្បាំង</h1>
+      <p class="hero-meta" id="heroMeta">សកម្មភាព • 14 នាទី • ★ 9.2</p>
+      <p class="hero-desc" id="heroDesc"></p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="heroWatchBtn">
+          <span>▶</span> មើលឥឡូវនេះ
+        </button>
+        <button type="button" class="btn btn-glass btn-lg" id="heroFavBtn">
+          <span>♡</span> រក្សាទុកមើលពេលក្រោយ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Host-only Quick Upload Bar (only shown on http://localhost:8000) -->
+    <section class="host-upload-bar hidden" id="hostUploadBar" aria-label="Upload រឿងភ្លាមៗសម្រាប់ម៉ាស៊ីនមេ">
+      <div class="host-upload-left">
+        <span class="host-badge">🖥 ម៉ាស៊ីនមេ (localhost:8000)</span>
+        <div>
+          <strong>អូសទម្លាក់វីដេអូ (MP4/WebM) ត្រង់នេះ ឬចុចប៊ូតុង ដើម្បី Upload រឿងភ្លាមៗ!</strong>
+          <p class="host-upload-sub">រឿងដែល Upload នឹងបង្ហាញលើទូរស័ព្ទគ្រប់ស៊េរីដោយស្វ័យប្រវត្តិ។</p>
+        </div>
+      </div>
+      <div class="host-upload-actions">
+        <button type="button" class="btn btn-sm btn-glass hidden" id="copyPhoneLinkBtn">📋 Copy Link ទូរស័ព្ទ</button>
+        <button type="button" class="btn btn-primary" id="quickUploadBtn">⬆ Upload រឿងភ្លាមៗ</button>
+      </div>
+    </section>
+
+    <!-- Filter & Sort Bar -->
+    <section class="toolbar" aria-label="តម្រងរឿង">
+      <div class="category-pills" id="categoryPills">
+        <button type="button" class="cat-pill active" data-category="all">ទាំងអស់</button>
+        <button type="button" class="cat-pill cat-pill-free" data-category="free">🎁 មើល FREE</button>
+        <button type="button" class="cat-pill cat-pill-vip" data-category="vip">👑 រឿង VIP</button>
+      </div>
+
+      <div class="sort-control">
+        <label for="sortSelect">តម្រៀប៖</label>
+        <select id="sortSelect">
+          <option value="newest">ថ្មីបំផុត</option>
+          <option value="rating">ពិន្ទុខ្ពស់បំផុត</option>
+          <option value="title">តាមអក្ខរក្រម</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Section Header -->
+    <div class="section-header">
+      <div>
+        <h2 id="sectionTitle">រឿងពេញនិយមទាំងអស់</h2>
+        <p class="section-sub" id="movieCountText">សរុប 0 រឿង</p>
+      </div>
+      <div class="data-tools">
+        <button type="button" class="btn btn-sm btn-ghost" id="exportBtn" title="ទាញយកទិន្នន័យរឿងជា JSON">⬇ Export
+          JSON</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="resetDataBtn" title="ស្ដាររឿងលំនាំដើម">↺
+          ស្ដារដើម</button>
+      </div>
+    </div>
+
+    <!-- Movie Grid -->
+    <section class="movie-grid" id="movieGrid" aria-live="polite"></section>
+
+    <!-- Empty State -->
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">🎬</div>
+      <h3>រកមិនឃើញរឿងដែលអ្នកស្វែងរកទេ</h3>
+      <p>សាកល្បងប្តូរពាក្យស្វែងរក ឬចុចប៊ូតុង "ដាក់រឿងថ្មី" ដើម្បីបន្ថែមរឿងចូលក្នុង Website។</p>
+      <button type="button" class="btn btn-primary" id="emptyResetBtn">បង្ហាញរឿងទាំងអស់វិញ</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">www.adminTN.com.kh</div>
+        <p class="footer-note">គេហទំព័រមើលរឿងអនឡាញគុណភាពច្បាស់ HD &amp; 4K — រចនាឡើងសម្រាប់អ្នកចូលចិត្តភាពយន្ត។</p>
+      </div>
+      <p class="footer-copy">© <span id="footerYear">2026</span> www.adminTN.com.kh. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </div>
+  </footer>
+
+  <!-- Video Player Modal -->
+  <div class="modal-backdrop hidden" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <div class="modal modal-player">
+      <div class="modal-header">
+        <div>
+          <h3 id="playerTitle">ឈ្មោះរឿង</h3>
+          <p class="modal-subtitle" id="playerMeta"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closePlayerBtn" aria-label="បិទ">✕</button>
+      </div>
+
+      <div class="player-toolbar" id="playerToolbar">
+        <div class="player-mode-group" role="group" aria-label="ទម្រង់អេក្រង់វីដេអូ">
+          <button type="button" class="btn btn-sm btn-ghost active" id="modeAutoBtn" data-mode="auto">⚡
+            ស្វ័យប្រវត្តិ</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="modeLandscapeBtn" data-mode="landscape">▭ មើលផ្ដេក
+            (16:9)</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="modePortraitBtn" data-mode="portrait">▯ មើលឈរ
+            (9:16)</button>
+        </div>
+        <div class="player-mode-group">
+          <button type="button" class="btn btn-sm btn-ghost" id="toggleFitBtn" title="ប្តូរទំហំពេញស៊ុម">▣
+            សមាមាត្រដើម</button>
+          <button type="button" class="btn btn-sm btn-primary" id="fullscreenBtn">⛶ ពេញអេក្រង់</button>
+        </div>
+      </div>
+
+      <div class="video-stage mode-landscape" id="videoStage">
+        <!-- Video or YouTube iframe injected here -->
+      </div>
+
+      <div class="player-details">
+        <div class="player-info">
+          <div class="player-badges" id="playerBadges"></div>
+          <p class="player-desc" id="playerDesc"></p>
+        </div>
+        <div class="player-actions">
+          <button type="button" class="btn btn-glass" id="playerFavBtn">♡ ពេញចិត្ត</button>
+          <button type="button" class="btn btn-danger-outline" id="playerDeleteBtn">🗑 លុបរឿងនេះ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Movie Modal -->
+  <div class="modal-backdrop hidden" id="addMovieModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal modal-form">
+      <div class="modal-header">
+        <div>
+          <h3 id="addModalTitle">＋ ដាក់រឿងថ្មីចូល Website</h3>
+          <p class="modal-subtitle">គាំទ្រតំណ YouTube, តំណវីដេអូ MP4/WebM ឬជ្រើសរើសឯកសារវីដេអូពីកុំព្យូទ័រ</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeAddModalBtn" aria-label="បិទ">✕</button>
+      </div>
+
+      <form id="addMovieForm" class="movie-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputTitle">ឈ្មោះរឿង (ខ្មែរ ឬ English) *</label>
+            <input type="text" id="inputTitle" required placeholder="ឧ. អ្នកចម្បាំងអង្គរ" />
+          </div>
+          <div class="form-group">
+            <label for="inputEnglishTitle">ឈ្មោះជាភាសាអង់គ្លេស (ស្រេចចិត្ត)</label>
+            <input type="text" id="inputEnglishTitle" placeholder="ឧ. Angkor Warrior" />
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="inputCategory">ប្រភេទរឿង *</label>
+            <select id="inputCategory" required>
+              <option value="ai">រឿង AI ថ្មីៗ</option>
+              <option value="action">សកម្មភាព</option>
+              <option value="romance">មនោសញ្ចេតនា</option>
+              <option value="comedy">កំប្លែង</option>
+              <option value="horror">អាថ៌កំបាំង / ភ័យរន្ធត់</option>
+              <option value="animation">គំនូរជីវចល</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputYear">ឆ្នាំចេញផ្សាយ</label>
+            <input type="number" id="inputYear" min="1950" max="2035" value="2026" />
+          </div>
+          <div class="form-group">
+            <label for="inputQuality">គុណភាពវីដេអូ</label>
+            <select id="inputQuality">
+              <option value="4K UHD">4K UHD</option>
+              <option value="Full HD" selected>Full HD</option>
+              <option value="HD">HD</option>
+              <option value="CAM">CAM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputDuration">រយៈពេល (ចាប់យកស្វ័យប្រវត្តិពីវីដេអូ)</label>
+            <input type="text" id="inputDuration" placeholder="នឹងលោតរយៈពេលពិតពេលជ្រើសវីដេអូ..." />
+            <small class="form-hint" id="durationStatus"></small>
+          </div>
+          <div class="form-group">
+            <label for="inputRating">ពិន្ទុ (1.0 - 10.0)</label>
+            <input type="number" id="inputRating" min="1" max="10" step="0.1" value="8.5" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputVideoUrl">តំណវីដេអូ (YouTube Link, Google Drive Link ឬ Direct MP4 URL)</label>
+          <input type="text" id="inputVideoUrl"
+            placeholder="https://www.youtube.com/watch?v=... ឬ https://drive.google.com/..." />
+        </div>
+
+        <div class="form-group">
+          <label for="inputVideoFile">ឬ ជ្រើសរើស / អូសទម្លាក់ឯកសារវីដេអូពីកុំព្យូទ័រ (MP4, WebM, MKV)</label>
+          <input type="file" id="inputVideoFile" accept="video/*" />
+          <small class="form-hint">ចំណាំ៖ ពេលទម្លាក់វីដេអូ ប្រព័ន្ធនឹងចាប់យករូបភាព Poster, រយៈពេលពិត
+            និងគុណភាពវីដេអូដោយស្វ័យប្រវត្តិ។</small>
+        </div>
+
+        <div class="auto-poster-preview hidden" id="autoPosterPreview">
+          <img id="autoPosterImg" alt="រូបភាពចាប់យកពីវីដេអូ" />
+          <div class="auto-poster-info">
+            <strong>✓ បានចាប់យករូបភាពពីវីដេអូដោយស្វ័យប្រវត្តិ</strong>
+            <span id="autoPosterNote">រូបភាពនេះនឹងបង្ហាញលើកាតរឿងដោយស្វ័យប្រវត្តិ
+              (អ្នកក៏អាចប្តូររូបខាងក្រោមបានដែរ)។</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputPosterUrl">តំណរូបភាព Poster (URL)</label>
+            <input type="text" id="inputPosterUrl" placeholder="https://.../poster.jpg" />
+          </div>
+          <div class="form-group">
+            <label for="inputPosterFile">ឬ ជ្រើសរូប Poster ពីកុំព្យូទ័រ</label>
+            <input type="file" id="inputPosterFile" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputDescription">សង្ខេបសាច់រឿង</label>
+          <textarea id="inputDescription" rows="3" placeholder="សរសេរសង្ខេបសាច់រឿងនៅទីនេះ..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="inputCompletion">ស្ថានភាពរឿងសម្រាប់អ្នកមើល (ភាគរយពេញ ឬមិនទាន់ពេញ)</label>
+          <select id="inputCompletion">
+            <option value="100" selected>✓ ពេញ 100% (មើលបានពេញលេញ)</option>
+            <option value="80">⏳ 80% (ជិតពេញ — កំពុងបន្ថែមភាគ)</option>
+            <option value="50">⏳ 50% (មិនទាន់ពេញ — កំពុង Upload បន្ត)</option>
+            <option value="25">⏳ 25% (ទើបចាប់ផ្តើមចេញភាគដំបូង)</option>
+          </select>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="inputFeatured" />
+          <span>កំណត់ជារឿងពិសេសបង្ហាញលើ Banner ខាងលើ</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="inputVipOnly" />
+          <span>👑 កំណត់ជារឿង VIP (បើមិនធីក = រឿង FREE មើលឥតគិតថ្លៃ)</span>
+        </label>
+
+        <div class="upload-progress-box hidden" id="uploadProgressBox" aria-live="polite">
+          <div class="upload-progress-top">
+            <span id="uploadProgressLabel">កំពុងដំណើរការ Upload វីដេអូ...</span>
+            <strong id="uploadProgressPercent">0%</strong>
+          </div>
+          <div class="upload-progress-track">
+            <div class="upload-progress-fill" id="uploadProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancelAddBtn">បោះបង់</button>
+          <button type="submit" class="btn btn-primary">✓ រក្សាទុក និងដាក់លើ Website</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIP Subscription Modal -->
+  <div class="modal-backdrop hidden" id="vipModal" role="dialog" aria-modal="true" aria-labelledby="vipModalTitle">
+    <div class="modal modal-vip">
+      <div class="modal-header">
+        <div>
+          <h3 id="vipModalTitle">👑 កញ្ចប់សមាជិក VIP — www.adminTN.com.kh</h3>
+          <p class="modal-subtitle" id="vipModalSubtitle">ជ្រើសរើសកញ្ចប់ VIP ដើម្បីមើលរឿងពិសេស 4K UHD &amp; Full HD
+            ឥតកំណត់</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeVipModalBtn" aria-label="បិទ">✕</button>
+      </div>
+
+      <div class="vip-body">
+        <!-- Active VIP Banner (shown when already VIP) -->
+        <div class="vip-active-box hidden" id="vipActiveBox">
+          <div>
+            <strong>👑 អ្នកជាសមាជិក VIP រួចហើយ!</strong>
+            <p id="vipExpiryText"></p>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger-outline" id="cancelVipDemoBtn">បិទ VIP (សាកល្បង)</button>
+        </div>
+
+        <!-- 4 Pricing Plans -->
+        <div class="vip-plans" id="vipPlans">
+          <div class="vip-plan-card" data-plan="1d">
+            <div class="vip-plan-badge">⚡ សាកមើល ១ ថ្ងៃ</div>
+            <h4>កញ្ចប់ VIP ១ ថ្ងៃ</h4>
+            <div class="vip-price">$0.10<span>/ ១ ថ្ងៃ (24 ម៉ោង)</span></div>
+            <ul class="vip-perks">
+              <li>✓ មើលរឿង VIP ទាំងអស់ ១ ថ្ងៃពេញ</li>
+              <li>✓ គុណភាព Full HD &amp; 4K UHD</li>
+              <li>✓ តម្លៃត្រឹម 10 សេនប៉ុណ្ណោះ</li>
+            </ul>
+            <button type="button" class="btn btn-glass vip-select-btn" data-plan="1d">ជ្រើសរើស $0.10</button>
+          </div>
+
+          <div class="vip-plan-card" data-plan="1m">
+            <div class="vip-plan-badge">សាកល្បង</div>
+            <h4>កញ្ចប់ VIP ១ ខែ</h4>
+            <div class="vip-price">$5<span>/ ១ ខែ (30 ថ្ងៃ)</span></div>
+            <ul class="vip-perks">
+              <li>✓ មើលរឿង VIP ទាំងអស់ឥតកំណត់</li>
+              <li>✓ គុណភាព Full HD &amp; 4K UHD</li>
+              <li>✓ មើលបានទាំងផ្ដេក និងឈរលើទូរស័ព្ទ</li>
+            </ul>
+            <button type="button" class="btn btn-glass vip-select-btn" data-plan="1m">ជ្រើសរើស $5</button>
+          </div>
+
+          <div class="vip-plan-card vip-plan-popular" data-plan="2m">
+            <div class="vip-plan-badge vip-badge-hot">🔥 ពេញនិយម • សន្សំ $2</div>
+            <h4>កញ្ចប់ VIP ២ ខែ</h4>
+            <div class="vip-price">$8<span>/ ២ ខែ (60 ថ្ងៃ)</span></div>
+            <ul class="vip-perks">
+              <li>✓ មើលរឿង VIP ទាំងអស់ឥតកំណត់</li>
+              <li>✓ គុណភាព Full HD &amp; 4K UHD</li>
+              <li>✓ ចំណេញ $2 (ត្រឹម $4/ខែ)</li>
+            </ul>
+            <button type="button" class="btn btn-vip vip-select-btn" data-plan="2m">ជ្រើសរើស $8</button>
+          </div>
+
+          <div class="vip-plan-card" data-plan="3m">
+            <div class="vip-plan-badge vip-badge-best">⭐ ចំណេញបំផុត • សន្សំ $2</div>
+            <h4>កញ្ចប់ VIP ៣ ខែ</h4>
+            <div class="vip-price">$13<span>/ ៣ ខែ (90 ថ្ងៃ)</span></div>
+            <ul class="vip-perks">
+              <li>✓ មើលរឿង VIP ទាំងអស់ឥតកំណត់</li>
+              <li>✓ គុណភាព Full HD &amp; 4K UHD</li>
+              <li>✓ ប្រើបានរហូតដល់ 90 ថ្ងៃ</li>
+            </ul>
+            <button type="button" class="btn btn-glass vip-select-btn" data-plan="3m">ជ្រើសរើស $13</button>
+          </div>
+        </div>
+
+        <!-- Payment & Activation Step -->
+        <div class="vip-checkout hidden" id="vipCheckout">
+          <div class="vip-checkout-header">
+            <div>
+              <strong id="checkoutPlanTitle">កញ្ចប់ VIP ២ ខែ</strong>
+              <p class="modal-subtitle" id="checkoutPlanPrice">ទឹកប្រាក់ត្រូវបង់៖ $8 (២ ខែ)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="backToPlansBtn">← ប្តូរកញ្ចប់</button>
+          </div>
+
+          <div class="qr-switcher" role="tablist" aria-label="ជ្រើសរើសធនាគារ">
+            <button type="button" class="qr-tab active" id="tabAbaBtn" data-bank="aba">🏦 ABA PAY QR</button>
+            <button type="button" class="qr-tab" id="tabAcledaBtn" data-bank="acleda">🏦 អេស៊ីលីដា (AC) QR</button>
+          </div>
+
+          <div class="qr-display-box">
+            <img id="paymentQrImg" src="qr-aba.jpg" alt="KHQR Payment" class="qr-image" />
+            <div class="qr-details">
+              <div class="qr-bank-name" id="qrBankLabel">ABA PAY — YIN VICHHEKA</div>
+              <p class="qr-hint">១. ស្កេន QR ខាងឆ្វេង ដើម្បីផ្ទេរប្រាក់តាមតម្លៃកញ្ចប់។<br />២. Upload
+                រូបវិក្កយបត្របង់ប្រាក់ខាងក្រោម ដើម្បីទទួលបាន **VIP និងកូដអូតូភ្លាមៗ**!</p>
+              <a id="downloadQrBtn" href="qr-aba.jpg" download="AdminTN-ABA-QR.jpg" class="btn btn-sm btn-ghost">⬇
+                រក្សាទុករូប QR</a>
+            </div>
+          </div>
+
+          <!-- Auto VIP Receipt Upload Form -->
+          <form id="vipReceiptForm" class="vip-receipt-form">
+            <div class="vip-receipt-title">⚡ បញ្ជូនវិក្កយបត្រ → លោតបើក VIP &amp; កូដអូតូភ្លាមៗ</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vipBuyerContact">លេខទូរស័ព្ទ ឬ ឈ្មោះរបស់អ្នក *</label>
+                <input type="text" id="vipBuyerContact" required placeholder="ឧ. 012 345 678 / Sokha" />
+              </div>
+              <div class="form-group">
+                <label for="vipReceiptFile">ជ្រើសរូបវិក្កយបត្របង់ប្រាក់ (Screenshot) *</label>
+                <input type="file" id="vipReceiptFile" accept="image/*" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-vip" id="submitReceiptBtn">⚡ ខ្ញុំបានបង់ប្រាក់ហើយ — បើក VIP
+              អូតូភ្លាមៗ</button>
+          </form>
+
+          <!-- Auto-issued VIP Code Success Box -->
+          <div class="admin-code-result hidden" id="buyerAutoCodeBox">
+            <div class="admin-code-label">🎉 បើក VIP ជោគជ័យ! កូដ VIP របស់អ្នក៖</div>
+            <div class="admin-code-value" id="buyerAutoCodeText"></div>
+            <div class="admin-code-meta" id="buyerAutoCodeMeta"></div>
+            <div class="admin-code-actions">
+              <button type="button" class="btn btn-sm btn-vip" id="copyBuyerCodeBtn">📋 Copy កូដទុក</button>
+              <button type="button" class="btn btn-sm btn-primary" id="startWatchingVipBtn">▶ ចាប់ផ្តើមមើលរឿង
+                VIP</button>
+            </div>
+          </div>
+
+          <div class="vip-divider">ឬ មានកូដ VIP ពី Admin រួចហើយ?</div>
+
+          <div class="vip-code-row">
+            <input type="text" id="vipCodeInput" placeholder="បញ្ចូលកូដ VIP ពី Admin (ឧ. TN-1D-...)"
+              autocomplete="off" />
+            <button type="button" class="btn btn-glass" id="redeemVipCodeBtn">✓ ប្រើកូដ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin VIP Code Generator Modal -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal modal-form">
+      <div class="modal-header">
+        <div>
+          <h3 id="adminModalTitle">🔐 ផ្ទាំង Admin — បង្កើតកូដ VIP ជូនភ្ញៀវ</h3>
+          <p class="modal-subtitle">បង្កើតកូដ VIP មានថ្ងៃផុតកំណត់ជាក់ស្តែង (១ ខែ / ២ ខែ / ៣ ខែ)</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeAdminModalBtn" aria-label="បិទ">✕</button>
+      </div>
+
+      <!-- PIN Lock View -->
+      <form id="adminPinForm" class="movie-form">
+        <div class="form-group">
+          <label for="adminPinInput">បញ្ចូលលេខកូដសម្ងាត់ Admin (PIN)</label>
+          <input type="password" id="adminPinInput" inputmode="numeric" placeholder="បញ្ចូល PIN របស់ Admin..."
+            required />
+          <small class="form-hint">PIN លំនាំដើមគឺ <code>2026</code> (អាចកែប្តូរក្នុង <code>app.js</code>)។</small>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-vip">🔓 ចូលផ្ទាំង Admin</button>
+        </div>
+      </form>
+
+      <!-- Unlocked Admin Panel -->
+      <div id="adminPanelBody" class="movie-form hidden">
+        <div class="admin-quick-plans" id="adminQuickPlans" role="group" aria-label="ជ្រើសកញ្ចប់ VIP លឿន">
+          <button type="button" class="admin-plan-pill" data-plan="1d">១ ថ្ងៃ • $0.10</button>
+          <button type="button" class="admin-plan-pill" data-plan="1m">១ ខែ • $5</button>
+          <button type="button" class="admin-plan-pill active" data-plan="2m">២ ខែ • $8</button>
+          <button type="button" class="admin-plan-pill" data-plan="3m">៣ ខែ • $13</button>
+        </div>
+
+        <div class="admin-code-result" id="adminCodeResult">
+          <div class="admin-code-label">កូដ VIP លោតអូតូ (រួចរាល់សម្រាប់ផ្ញើជូនភ្ញៀវ)៖</div>
+          <div class="admin-code-value" id="generatedCodeText">TN-2M-...</div>
+          <div class="admin-code-meta" id="generatedCodeMeta"></div>
+          <div class="admin-code-actions">
+            <button type="button" class="btn btn-sm btn-vip" id="copyCodeOnlyBtn">📋 Copy កូដ</button>
+            <button type="button" class="btn btn-sm btn-primary" id="copyFullMsgBtn">📨 Copy សារផ្ញើជូនភ្ញៀវ</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="generateCodeBtn">🔄 កូដថ្មីទៀត</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adminStartDate">ថ្ងៃចាប់ផ្តើម VIP</label>
+            <input type="date" id="adminStartDate" />
+          </div>
+          <div class="form-group">
+            <label for="adminExpiryDate">ថ្ងៃផុតកំណត់ VIP ជាក់ស្តែង</label>
+            <input type="date" id="adminExpiryDate" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="adminBuyerName">ឈ្មោះភ្ញៀវ / ចំណាំ (ស្រេចចិត្ត)</label>
+          <input type="text" id="adminBuyerName" placeholder="ឧ. Sokha - ABA $8" />
+        </div>
+
+        <div class="admin-history-section">
+          <div class="admin-history-header">
+            <strong>🧾 វិក្កយបត្រភ្ញៀវដែលបានបើក VIP អូតូ</strong>
+            <button type="button" class="btn btn-sm btn-ghost" id="refreshOrdersBtn">↻ ផ្ទុកឡើងវិញ</button>
+          </div>
+          <div class="admin-history-list" id="adminOrdersList"></div>
+        </div>
+
+        <div class="admin-history-section">
+          <div class="admin-history-header">
+            <strong>ប្រវត្តិកូដដែល Admin បានផ្ញើជូនភ្ញៀវ</strong>
+            <button type="button" class="btn btn-sm btn-ghost" id="clearAdminHistoryBtn">សម្អាតប្រវត្តិ</button>
+          </div>
+          <div class="admin-history-list" id="adminHistoryList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="movies.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
